@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sunshine Buddy ☀️🐻</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Quicksand', 'sans-serif'] },
+                    colors: {
+                        peach: '#fff9f0',
+                        pinkPrimary: '#ffb6c1',
+                        pinkDark: '#ff98ac',
+                        aqua: '#aeeeee',
+                        aquaDark: '#88d8d8',
+                        sunYellow: '#ffed8a',
+                        sunOrange: '#ffb16e',
+                        textDark: '#555555'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dreamy Animated Gradient Background */
+        body { 
+            background: linear-gradient(-45deg, #ffc3a0, #ffafbd, #e0c3fc, #8ec5fc, #fff1eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            perspective: 1000px; 
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating Decorations Animations */
+        .float-1 { animation: floatAnim 6s ease-in-out infinite; }
+        .float-2 { animation: floatAnim 8s ease-in-out infinite reverse; }
+        .float-3 { animation: floatAnim 7s ease-in-out infinite 1s; }
+        .float-4 { animation: floatAnim 9s ease-in-out infinite 2s reverse; }
+        
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Smooth Page Transitions */
+        .page-container { display: none; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .page-container.active { display: block; }
+        
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        /* Pillowy Glassmorphism for Containers */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px rgba(255, 152, 172, 0.15);
+        }
+
+        /* The Adorable Openable Box */
+        .cute-box-wrapper { perspective: 800px; margin: 20px auto; cursor: pointer; width: 180px; }
+        .cute-box {
+            width: 180px; height: 180px; position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .cute-box:hover { transform: scale(1.08) rotateX(12deg); }
+        .box-face {
+            position: absolute; width: 100%; height: 100%; border-radius: 30px;
+            display: flex; justify-content: center; align-items: center;
+            backface-visibility: hidden;
+            box-shadow: 0 15px 35px rgba(255, 177, 110, 0.4);
+        }
+        .box-front { background-color: #ffd1c2; transform: translateZ(10px); z-index: 2; border: 5px solid white;}
+        .box-interior {
+            background: linear-gradient(135deg, #fff7d6 0%, #fee1a7 100%);
+            transform: translateZ(9px); border: 5px solid white; overflow: hidden;
+        }
+        .sunny-background {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 70% 30%, #ffed8a 0%, #ffd04f 100%);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .sunny-content { opacity: 0; transform: translateY(20px); transition: all 0.5s ease; z-index: 5;}
+        
+        /* Hover Reveal */
+        .cute-box:hover .box-front { opacity: 0; transform: translateZ(10px) rotateY(180deg); }
+        .cute-box:hover .sunny-background, .cute-box:hover .sunny-content { opacity: 1; transform: translateY(0); }
+
+        /* Custom Adorable Checkboxes */
+        .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 12px; }
+        .feel-label { transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .feel-label input { display: none; }
+        .feel-label:hover { transform: translateY(-5px); }
+        .feel-label:has(input:checked) {
+            background: linear-gradient(135deg, theme('colors.sunYellow'), theme('colors.sunOrange'));
+            border-color: theme('colors.sunYellow');
+            color: #7a4f10;
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 177, 110, 0.4);
+        }
+        .feel-label:has(input:checked) i { color: white; opacity: 1; }
+        
+        /* Custom inputs */
+        .cute-input {
+            width: 100%; background: rgba(255,255,255,0.9); border: 3px solid #ffe4e1;
+            border-radius: 20px; padding: 12px 16px; outline: none; transition: all 0.3s ease;
+            font-weight: 600; color: #555;
+        }
+        .cute-input:focus { border-color: theme('colors.pinkPrimary'); box-shadow: 0 0 15px rgba(255, 182, 193, 0.5); transform: translateY(-2px); }
+    </style>
+</head>
+<body class="text-textDark flex flex-col items-center">
+
+    <!-- FLOATING DECORATIONS (Background) -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden opacity-70">
+        <div class="absolute top-[10%] left-[5%] text-5xl float-1">☁️</div>
+        <div class="absolute top-[20%] right-[10%] text-6xl float-2">✨</div>
+        <div class="absolute top-[50%] left-[10%] text-4xl float-3">🌸</div>
+        <div class="absolute bottom-[20%] right-[5%] text-5xl float-4">🎀</div>
+        <div class="absolute bottom-[10%] left-[20%] text-5xl float-1">☁️</div>
+        <div class="absolute top-[70%] right-[25%] text-4xl float-2">⭐</div>
+    </div>
+
+    <!-- TOP DASHBOARD NAVIGATION (Hidden until logged in) -->
+    <nav id="top-nav" class="hidden fixed top-4 left-4 right-4 max-w-2xl mx-auto z-50 glass-panel rounded-full px-6 py-3 flex justify-between items-center transition-all duration-500 transform -translate-y-20">
+        <div class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform" onclick="showPage('dashboard-page')">
+            <div class="w-10 h-10 bg-gradient-to-tr from-sunYellow to-sunOrange rounded-full flex items-center justify-center text-xl shadow-md border-2 border-white">🐻</div>
+            <span class="font-bold text-pinkDark text-lg hidden sm:inline">SunshineBuddy</span>
+        </div>
+        <div class="flex gap-2 sm:gap-4 items-center">
+            <button onclick="showPage('dashboard-page')" class="w-10 h-10 rounded-full bg-white text-sunOrange hover:bg-sunOrange hover:text-white transition-colors shadow-sm flex items-center justify-center tooltip" title="Home">
+                <i class="fas fa-home"></i>
+            </button>
+            <button onclick="showPage('profile-page')" class="w-10 h-10 rounded-full bg-white text-aquaDark hover:bg-aquaDark hover:text-white transition-colors shadow-sm flex items-center justify-center tooltip" title="Profile">
+                <i class="fas fa-user-edit"></i>
+            </button>
+            <button onclick="logout()" class="w-10 h-10 rounded-full bg-white text-gray-400 hover:bg-pinkPrimary hover:text-white transition-colors shadow-sm flex items-center justify-center tooltip" title="Logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- POPUP MODAL -->
+    <div id="custom-alert" class="fixed inset-0 bg-white/40 hidden items-center justify-center z-[100] transition-opacity backdrop-blur-md">
+        <div class="glass-panel rounded-[40px] p-8 max-w-sm w-[90%] text-center transform transition-transform scale-95" id="alert-box">
+            <div class="text-6xl mb-4 animate-bounce">🥺</div>
+            <h3 class="text-2xl font-bold text-pinkDark mb-2">Oopsie!</h3>
+            <p id="alert-message" class="text-gray-600 mb-6 font-semibold">Please fill out all the fields!</p>
+            <button onclick="closeAlert()" class="w-full bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-bold py-3 rounded-full transition-transform hover:-translate-y-1 shadow-lg text-lg">
+                Got it! 💕
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div id="main-content" class="w-full max-w-md my-8 px-4 flex-1 flex flex-col justify-center transition-all duration-500 pt-0">
+
+        <!-- 1. LANDING PAGE -->
+        <div id="landing-page" class="page-container active glass-panel p-10 rounded-[50px] relative text-center mt-10">
+            <div class="relative inline-block mb-4">
+                <div class="absolute inset-0 bg-gradient-to-tr from-sunYellow to-sunOrange rounded-full blur-xl opacity-70 animate-pulse"></div>
+                <p class="text-7xl relative z-10 m-0 animate-bounce" style="animation-duration: 2s;">🐻</p>
+            </div>
+            
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pinkDark to-sunOrange mb-3">SunshineBuddy</h1>
+            <p class="text-gray-600 mb-8 font-bold text-sm bg-white/50 py-2 px-4 rounded-full inline-block">Your gentle safe space to recharge ☁️</p>
+            
+            <button onclick="showPage('signup-page')" class="w-full bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-bold text-lg py-4 rounded-full mb-4 hover:scale-105 transition-all shadow-xl">Create New Space ✨</button>
+            <button onclick="showPage('login-page')" class="w-full bg-white text-pinkDark border-4 border-pinkPrimary/30 font-bold text-lg py-4 rounded-full hover:scale-105 transition-all shadow-lg">Welcome Back! 🌻</button>
+        </div>
+
+        <!-- 2. SIGN UP PAGE -->
+        <div id="signup-page" class="page-container glass-panel p-8 rounded-[50px]">
+            <div class="text-center mb-6">
+                <span class="text-4xl">🌱</span>
+                <h2 class="text-3xl font-extrabold text-pinkDark mt-2">Start Journey</h2>
+                <p class="text-gray-500 text-sm font-bold">I can't wait to meet you!</p>
+            </div>
+            
+            <form id="signup-form" class="space-y-4" onsubmit="event.preventDefault(); handleSignup();">
+                <div class="flex gap-3">
+                    <div class="w-1/2">
+                        <label class="block text-xs font-extrabold text-pinkPrimary ml-3 mb-1">First Name</label>
+                        <input type="text" id="su-name" class="cute-input" placeholder="Palin">
+                    </div>
+                    <div class="w-1/2">
+                        <label class="block text-xs font-extrabold text-pinkPrimary ml-3 mb-1">Grade</label>
+                        <input type="text" id="su-grade" class="cute-input" placeholder="M.5">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-pinkPrimary ml-3 mb-1">Student ID</label>
+                    <input type="text" id="su-id" class="cute-input" placeholder="e.g. 6501234">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-pinkPrimary ml-3 mb-1">Email</label>
+                    <input type="email" id="su-email" class="cute-input" placeholder="you@school.edu">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-pinkPrimary ml-3 mb-1">Password</label>
+                    <input type="password" id="su-pass" class="cute-input" placeholder="Shh! Secret!">
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-sunYellow to-sunOrange text-white font-extrabold text-lg py-4 rounded-full mt-6 hover:scale-105 transition-all shadow-xl text-shadow-sm">Let's Go! 🚀</button>
+            </form>
+            <div class="text-center mt-6">
+                <button onclick="showPage('landing-page')" class="text-sm font-bold text-gray-400 hover:text-pinkDark bg-white/50 px-4 py-2 rounded-full transition-all"><i class="fas fa-arrow-left"></i> Take me back</button>
+            </div>
+        </div>
+
+        <!-- 3. LOG IN PAGE -->
+        <div id="login-page" class="page-container glass-panel p-8 rounded-[50px]">
+            <div class="text-center mb-8">
+                <span class="text-4xl">🍯</span>
+                <h2 class="text-3xl font-extrabold text-sunOrange mt-2">Welcome Back</h2>
+                <p class="text-gray-500 text-sm font-bold">Ready to open your box?</p>
+            </div>
+            
+            <form id="login-form" class="space-y-4" onsubmit="event.preventDefault(); handleLogin();">
+                <div>
+                    <label class="block text-xs font-extrabold text-sunOrange ml-3 mb-1">Email</label>
+                    <input type="email" id="li-email" class="cute-input" placeholder="you@school.edu">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-sunOrange ml-3 mb-1">Password</label>
+                    <input type="password" id="li-pass" class="cute-input" placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="w-full bg-aquaDark text-white font-extrabold text-lg py-4 rounded-full mt-8 hover:scale-105 transition-all shadow-xl">Open My Space 🐻</button>
+            </form>
+            <div class="text-center mt-6">
+                <button onclick="showPage('landing-page')" class="text-sm font-bold text-gray-400 hover:text-pinkDark bg-white/50 px-4 py-2 rounded-full transition-all"><i class="fas fa-arrow-left"></i> Home</button>
+            </div>
+        </div>
+
+        <!-- 4. DASHBOARD PAGE -->
+        <div id="dashboard-page" class="page-container glass-panel p-6 rounded-[50px]">
+            <!-- Welcome Banner inside Dashboard -->
+            <div class="bg-gradient-to-r from-pinkPrimary/20 to-sunYellow/20 border-4 border-white rounded-[30px] p-5 mb-6 text-center shadow-sm relative overflow-hidden">
+                <div class="absolute -right-4 -top-4 text-6xl opacity-20">☀️</div>
+                <h2 class="text-2xl font-extrabold text-pinkDark mb-1">Hi <span id="dash-name-display">Friend</span>! 👋</h2>
+                <p class="text-sm font-bold text-gray-500">I'm so glad you are here today.</p>
+            </div>
+
+            <!-- The Box Area -->
+            <div class="text-center bg-white/60 rounded-[40px] p-8 border-4 border-white shadow-md mb-6">
+                <p class="text-gray-500 text-sm font-extrabold mb-4 bg-white py-2 px-4 rounded-full inline-block shadow-sm">Click to express your feelings!</p>
+                
+                <div class="cute-box-wrapper" onclick="showPage('feelings-page')">
+                    <div class="cute-box">
+                        <div class="box-face box-interior">
+                            <div class="sunny-background"></div>
+                            <div class="sunny-content text-center">
+                                <i class="fas fa-sun text-6xl text-yellow-500 mb-2 drop-shadow-md"></i>
+                                <h4 class="font-extrabold text-yellow-600 text-lg">Let it out!</h4>
+                            </div>
+                        </div>
+                        <div class="box-face box-front flex-col text-[#6a442d] border-8 border-white bg-[#ffc4b3]">
+                            <i class="fas fa-box-open text-6xl mb-2 text-white drop-shadow-md"></i>
+                            <h3 class="font-extrabold text-xl text-white drop-shadow-md">Open Me</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Tracker -->
+            <div class="bg-white/60 p-5 rounded-[30px] border-4 border-white shadow-sm">
+                <h3 class="text-sm font-extrabold text-pinkDark mb-3 text-center">Your Mood This Week 🌈</h3>
+                <div class="flex justify-between px-2">
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm"><span class="text-2xl mb-1">😊</span><span class="text-[10px] font-bold text-gray-400">MON</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm"><span class="text-2xl mb-1">🥱</span><span class="text-[10px] font-bold text-gray-400">TUE</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">WED</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">THU</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">FRI</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. USER INFO (PROFILE) PAGE -->
+        <div id="profile-page" class="page-container glass-panel p-8 rounded-[50px] text-center">
+            <div class="w-24 h-24 bg-white border-4 border-pinkPrimary rounded-full mx-auto flex items-center justify-center text-5xl shadow-xl mb-4 relative">
+                🐻
+                <button onclick="toggleEditMode()" id="edit-btn-icon" class="absolute bottom-0 right-0 bg-aquaDark text-white w-8 h-8 rounded-full border-2 border-white flex items-center justify-center hover:scale-110 transition-transform">
+                    <i class="fas fa-pencil-alt text-xs"></i>
+                </button>
+            </div>
+            <h2 class="text-3xl font-extrabold text-pinkDark mb-6">Your Profile ✨</h2>
+            
+            <!-- VIEW MODE -->
+            <div id="profile-view" class="text-left space-y-4 mb-8">
+                <div class="p-4 bg-white/80 rounded-3xl border-4 border-white shadow-sm flex items-center gap-4 hover:-translate-y-1 transition-transform">
+                    <div class="w-10 h-10 rounded-full bg-pinkPrimary/20 flex items-center justify-center text-pinkDark"><i class="fas fa-user"></i></div>
+                    <div>
+                        <span class="text-[11px] text-gray-400 font-extrabold uppercase tracking-wider block">Full Name</span>
+                        <span id="display-name" class="text-gray-700 font-bold text-lg">Palin</span>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/80 rounded-3xl border-4 border-white shadow-sm flex items-center gap-4 hover:-translate-y-1 transition-transform">
+                    <div class="w-10 h-10 rounded-full bg-sunOrange/20 flex items-center justify-center text-sunOrange"><i class="fas fa-graduation-cap"></i></div>
+                    <div>
+                        <span class="text-[11px] text-gray-400 font-extrabold uppercase tracking-wider block">Grade Level</span>
+                        <span id="display-grade" class="text-gray-700 font-bold text-lg">M.5</span>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/80 rounded-3xl border-4 border-white shadow-sm flex items-center gap-4 hover:-translate-y-1 transition-transform">
+                    <div class="w-10 h-10 rounded-full bg-aquaDark/20 flex items-center justify-center text-aquaDark"><i class="fas fa-id-card"></i></div>
+                    <div>
+                        <span class="text-[11px] text-gray-400 font-extrabold uppercase tracking-wider block">Student ID</span>
+                        <span id="display-id" class="text-gray-700 font-bold text-lg">6501234</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDIT MODE (Hidden by default) -->
+            <div id="profile-edit" class="hidden text-left space-y-4 mb-8">
+                <div>
+                    <label class="block text-xs font-extrabold text-pinkPrimary ml-3 mb-1">Full Name</label>
+                    <input type="text" id="edit-name" class="cute-input" value="Palin">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-sunOrange ml-3 mb-1">Grade Level</label>
+                    <input type="text" id="edit-grade" class="cute-input" value="M.5">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-aquaDark ml-3 mb-1">Student ID</label>
+                    <input type="text" id="edit-id" class="cute-input" value="6501234">
+                </div>
+                <button onclick="saveProfile()" class="w-full bg-pinkPrimary text-white font-extrabold py-4 rounded-full mt-4 shadow-lg hover:scale-105 transition-all text-lg">Save Changes 💖</button>
+            </div>
+        </div>
+
+        <!-- 6. FEELINGS FORM -->
+        <div id="feelings-page" class="page-container glass-panel p-8 rounded-[50px]">
+            <div class="text-center mb-6">
+                <span class="text-5xl">⛅️</span>
+                <h2 class="text-3xl font-extrabold text-sunOrange mt-2">How are you?</h2>
+                <p class="text-gray-500 text-sm font-bold bg-white/50 py-1 px-3 rounded-full inline-block mt-2">Tick as many as you like!</p>
+            </div>
+            
+            <div class="check-grid mb-6">
+                <label class="feel-label bg-white/80 border-4 border-white rounded-[20px] p-3 flex flex-col items-center gap-2 cursor-pointer shadow-sm">
+                    <input type="checkbox"><i class="fas fa-smile-beam text-3xl text-sunOrange/80"></i><span class="text-[12px] font-extrabold text-gray-600">Peaceful</span>
+                </label>
+                <label class="feel-label bg-white/80 border-4 border-white rounded-[20px] p-3 flex flex-col items-center gap-2 cursor-pointer shadow-sm">
+                    <input type="checkbox"><i class="fas fa-flushed text-3xl text-pinkPrimary/80"></i><span class="text-[12px] font-extrabold text-gray-600">Anxious</span>
+                </label>
+                <label class="feel-label bg-white/80 border-4 border-white rounded-[20px] p-3 flex flex-col items-center gap-2 cursor-pointer shadow-sm">
+                    <input type="checkbox"><i class="fas fa-cloud-rain text-3xl text-aquaDark/80"></i><span class="text-[12px] font-extrabold text-gray-600">Gloomy</span>
+                </label>
+                <label class="feel-label bg-white/80 border-4 border-white rounded-[20px] p-3 flex flex-col items-center gap-2 cursor-pointer shadow-sm">
+                    <input type="checkbox"><i class="fas fa-tired text-3xl text-gray-400"></i><span class="text-[12px] font-extrabold text-gray-600">Tired</span>
+                </label>
+                <label class="feel-label bg-white/80 border-4 border-white rounded-[20px] p-3 flex flex-col items-center gap-2 cursor-pointer shadow-sm">
+                    <input type="checkbox"><i class="fas fa-star text-3xl text-yellow-400"></i><span class="text-[12px] font-extrabold text-gray-600">Proud</span>
+                </label>
+                <label class="feel-label bg-white/80 border-4 border-white rounded-[20px] p-3 flex flex-col items-center gap-2 cursor-pointer shadow-sm">
+                    <input type="checkbox"><i class="fas fa-heart text-3xl text-pinkDark/80"></i><span class="text-[12px] font-extrabold text-gray-600">Okay</span>
+                </label>
+            </div>
+
+            <textarea rows="4" class="cute-input mb-4 text-sm" placeholder="Tell me more if you like... everything is safe here! 🧸"></textarea>
+            
+            <button onclick="submitFeelings()" class="w-full bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-extrabold text-lg py-4 rounded-full hover:scale-105 transition-all shadow-xl">Send to Universe ✨</button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA STATE ---
+        let userData = {
+            name: "Palin",
+            grade: "M.5",
+            id: "6501234"
+        };
+
+        // --- PAGE NAVIGATION ---
+        function showPage(pageId) {
+            // Handle Top Navigation visibility
+            const topNav = document.getElementById('top-nav');
+            const mainContent = document.getElementById('main-content');
+            
+            if (pageId === 'landing-page' || pageId === 'signup-page' || pageId === 'login-page') {
+                topNav.classList.add('-translate-y-20', 'opacity-0');
+                setTimeout(() => topNav.classList.add('hidden'), 300);
+                mainContent.classList.remove('pt-24');
+            } else {
+                topNav.classList.remove('hidden');
+                setTimeout(() => topNav.classList.remove('-translate-y-20', 'opacity-0'), 10);
+                mainContent.classList.add('pt-24'); // Add padding so nav doesn't cover content
+            }
+
+            // Switch Pages
+            document.querySelectorAll('.page-container').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            // Reset profile view state if opening profile
+            if(pageId === 'profile-page') {
+                document.getElementById('profile-view').classList.remove('hidden');
+                document.getElementById('profile-edit').classList.add('hidden');
+                document.getElementById('edit-btn-icon').innerHTML = '<i class="fas fa-pencil-alt text-xs"></i>';
+                document.getElementById('edit-btn-icon').classList.remove('bg-pinkPrimary');
+                document.getElementById('edit-btn-icon').classList.add('bg-aquaDark');
+            }
+        }
+
+        function logout() {
+            showPage('landing-page');
+        }
+
+        // --- CUSTOM ALERT ---
+        function showAlert(message) {
+            document.getElementById('alert-message').innerText = message;
+            const modal = document.getElementById('custom-alert');
+            const box = document.getElementById('alert-box');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeAlert() {
+            const modal = document.getElementById('custom-alert');
+            const box = document.getElementById('alert-box');
+            
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        // --- FORM HANDLING ---
+        function updateUIWithUserData() {
+            // Update Dashboard
+            document.getElementById('dash-name-display').innerText = userData.name;
+            // Update Profile View
+            document.getElementById('display-name').innerText = userData.name;
+            document.getElementById('display-grade').innerText = userData.grade;
+            document.getElementById('display-id').innerText = userData.id;
+            // Update Profile Edit Inputs
+            document.getElementById('edit-name').value = userData.name;
+            document.getElementById('edit-grade').value = userData.grade;
+            document.getElementById('edit-id').value = userData.id;
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('su-name').value;
+            const grade = document.getElementById('su-grade').value;
+            const id = document.getElementById('su-id').value;
+            const email = document.getElementById('su-email').value;
+            const pass = document.getElementById('su-pass').value;
+
+            if (!name || !grade || !id || !email || !pass) {
+                showAlert("Please fill in all your details so we can be friends! 🥺");
+                return;
+            }
+            
+            // Save data
+            userData = { name, grade, id };
+            updateUIWithUserData();
+            showPage('dashboard-page');
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('li-email').value;
+            const pass = document.getElementById('li-pass').value;
+
+            if (!email || !pass) {
+                showAlert("Don't forget to enter both your email and password! 🥺");
+                return;
+            }
+            updateUIWithUserData();
+            showPage('dashboard-page');
+        }
+
+        // --- PROFILE EDITING ---
+        function toggleEditMode() {
+            const view = document.getElementById('profile-view');
+            const edit = document.getElementById('profile-edit');
+            const btn = document.getElementById('edit-btn-icon');
+
+            if (edit.classList.contains('hidden')) {
+                // Switch to edit mode
+                view.classList.add('hidden');
+                edit.classList.remove('hidden');
+                btn.innerHTML = '<i class="fas fa-times text-xs"></i>';
+                btn.classList.remove('bg-aquaDark');
+                btn.classList.add('bg-pinkPrimary');
+            } else {
+                // Cancel edit
+                view.classList.remove('hidden');
+                edit.classList.add('hidden');
+                btn.innerHTML = '<i class="fas fa-pencil-alt text-xs"></i>';
+                btn.classList.remove('bg-pinkPrimary');
+                btn.classList.add('bg-aquaDark');
+                // Reset inputs to current saved data
+                document.getElementById('edit-name').value = userData.name;
+                document.getElementById('edit-grade').value = userData.grade;
+                document.getElementById('edit-id').value = userData.id;
+            }
+        }
+
+        function saveProfile() {
+            const newName = document.getElementById('edit-name').value;
+            const newGrade = document.getElementById('edit-grade').value;
+            const newId = document.getElementById('edit-id').value;
+
+            if(!newName || !newGrade || !newId) {
+                showAlert("Profile fields cannot be empty! 🥺");
+                return;
+            }
+
+            userData = { name: newName, grade: newGrade, id: newId };
+            updateUIWithUserData();
+            
+            // Switch back to view mode
+            toggleEditMode();
+            
+            // Little success feedback
+            setTimeout(() => {
+                alert("Profile updated beautifully! ✨🎀");
+            }, 100);
+        }
+
+        function submitFeelings() {
+            document.querySelectorAll('#feelings-page input, #feelings-page textarea').forEach(input => input.value = '');
+            document.querySelectorAll('#feelings-page input:checked').forEach(checkbox => checkbox.checked = false);
+
+            alert("Ah, and it's out! ✨ Your feelings have been received by the universe. I'm so proud of you! 🐻🎀");
+            showPage('dashboard-page');
+        }
+
+        // Initialize UI with default data
+        updateUIWithUserData();
+    </script>
+</body>
+</html>
