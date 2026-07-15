@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Sunshine Buddy ☀️🐻</title>
+    <title>Counseling Prototype</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
@@ -30,31 +30,15 @@
     </script>
 
     <style>
-        /* Dreamy Animated Gradient Background */
+        /* Cozy Pastel Plaid Background */
         body { 
-            background: linear-gradient(-45deg, #ffc3a0, #ffafbd, #e0c3fc, #8ec5fc, #fff1eb);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            perspective: 1000px; 
+            background-color: #fff9f0; /* Peach base */
+            background-image: 
+                linear-gradient(rgba(255, 182, 193, 0.25) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 182, 193, 0.25) 2px, transparent 2px);
+            background-size: 40px 40px; /* Size of the plaid squares */
             min-height: 100vh;
             overflow-x: hidden;
-        }
-
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        /* Floating Decorations Animations */
-        .float-1 { animation: floatAnim 6s ease-in-out infinite; }
-        .float-2 { animation: floatAnim 8s ease-in-out infinite reverse; }
-        .float-3 { animation: floatAnim 7s ease-in-out infinite 1s; }
-        .float-4 { animation: floatAnim 9s ease-in-out infinite 2s reverse; }
-        
-        @keyframes floatAnim {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
         }
 
         /* Smooth Page Transitions */
@@ -68,7 +52,7 @@
         
         /* Pillowy Glassmorphism for Containers */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 4px solid rgba(255, 255, 255, 0.9);
@@ -119,6 +103,14 @@
         }
         .feel-label:has(input:checked) i { color: white; opacity: 1; }
         
+        /* Topic Pills Styling */
+        .topic-label:has(input:checked) span {
+            background-color: #e0f7f7;
+            color: #2b7a7a;
+            border-color: theme('colors.aquaDark');
+            transform: scale(1.05);
+        }
+
         /* Custom inputs */
         .cute-input {
             width: 100%; background: rgba(255,255,255,0.9); border: 3px solid #ffe4e1;
@@ -130,21 +122,11 @@
 </head>
 <body class="text-textDark flex flex-col items-center">
 
-    <!-- FLOATING DECORATIONS (Background) -->
-    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden opacity-70">
-        <div class="absolute top-[10%] left-[5%] text-5xl float-1">☁️</div>
-        <div class="absolute top-[20%] right-[10%] text-6xl float-2">✨</div>
-        <div class="absolute top-[50%] left-[10%] text-4xl float-3">🌸</div>
-        <div class="absolute bottom-[20%] right-[5%] text-5xl float-4">🎀</div>
-        <div class="absolute bottom-[10%] left-[20%] text-5xl float-1">☁️</div>
-        <div class="absolute top-[70%] right-[25%] text-4xl float-2">⭐</div>
-    </div>
-
     <!-- TOP DASHBOARD NAVIGATION (Hidden until logged in) -->
     <nav id="top-nav" class="hidden fixed top-4 left-4 right-4 max-w-2xl mx-auto z-50 glass-panel rounded-full px-6 py-3 flex justify-between items-center transition-all duration-500 transform -translate-y-20">
         <div class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform" onclick="showPage('dashboard-page')">
-            <div class="w-10 h-10 bg-gradient-to-tr from-sunYellow to-sunOrange rounded-full flex items-center justify-center text-xl shadow-md border-2 border-white">🐻</div>
-            <span class="font-bold text-pinkDark text-lg hidden sm:inline">SunshineBuddy</span>
+            <div class="w-10 h-10 bg-gradient-to-tr from-sunYellow to-sunOrange rounded-full flex items-center justify-center text-xl shadow-md border-2 border-white">ִ ࣪𖤐</div>
+            <span class="font-bold text-pinkDark text-lg hidden sm:inline">JaiD V.2</span>
         </div>
         <div class="flex gap-2 sm:gap-4 items-center">
             <button onclick="showPage('dashboard-page')" class="w-10 h-10 rounded-full bg-white text-sunOrange hover:bg-sunOrange hover:text-white transition-colors shadow-sm flex items-center justify-center tooltip" title="Home">
@@ -159,7 +141,7 @@
         </div>
     </nav>
 
-    <!-- POPUP MODAL -->
+    <!-- POPUP MODAL (Dynamic custom alert) -->
     <div id="custom-alert" class="fixed inset-0 bg-white/40 hidden items-center justify-center z-[100] transition-opacity backdrop-blur-md">
         <div class="glass-panel rounded-[40px] p-8 max-w-sm w-[90%] text-center transform transition-transform scale-95" id="alert-box">
             <div class="text-6xl mb-4 animate-bounce">🥺</div>
@@ -178,22 +160,22 @@
         <div id="landing-page" class="page-container active glass-panel p-10 rounded-[50px] relative text-center mt-10">
             <div class="relative inline-block mb-4">
                 <div class="absolute inset-0 bg-gradient-to-tr from-sunYellow to-sunOrange rounded-full blur-xl opacity-70 animate-pulse"></div>
-                <p class="text-7xl relative z-10 m-0 animate-bounce" style="animation-duration: 2s;">🐻</p>
+                <p class="text-7xl relative z-10 m-0 animate-bounce" style="animation-duration: 2s;">(˶˃𐃷˂˶)</p>
             </div>
             
-            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pinkDark to-sunOrange mb-3">SunshineBuddy</h1>
-            <p class="text-gray-600 mb-8 font-bold text-sm bg-white/50 py-2 px-4 rounded-full inline-block">Your gentle safe space to recharge ☁️</p>
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pinkDark to-sunOrange mb-3">JaiD V.2</h1>
+            <p class="text-gray-600 mb-8 font-bold text-sm bg-white/50 py-2 px-4 rounded-full inline-block">Your gentle safe space to recharge !!</p>
             
-            <button onclick="showPage('signup-page')" class="w-full bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-bold text-lg py-4 rounded-full mb-4 hover:scale-105 transition-all shadow-xl">Create New Space ✨</button>
-            <button onclick="showPage('login-page')" class="w-full bg-white text-pinkDark border-4 border-pinkPrimary/30 font-bold text-lg py-4 rounded-full hover:scale-105 transition-all shadow-lg">Welcome Back! 🌻</button>
+            <button onclick="showPage('signup-page')" class="w-full bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-bold text-lg py-4 rounded-full mb-4 hover:scale-105 transition-all shadow-xl">★ Create New Space! ★</button>
+            <button onclick="showPage('login-page')" class="w-full bg-white text-pinkDark border-4 border-pinkPrimary/30 font-bold text-lg py-4 rounded-full hover:scale-105 transition-all shadow-lg">★ Welcome Back! ★</button>
         </div>
 
         <!-- 2. SIGN UP PAGE -->
         <div id="signup-page" class="page-container glass-panel p-8 rounded-[50px]">
             <div class="text-center mb-6">
                 <span class="text-4xl">🌱</span>
-                <h2 class="text-3xl font-extrabold text-pinkDark mt-2">Start Journey</h2>
-                <p class="text-gray-500 text-sm font-bold">I can't wait to meet you!</p>
+                <h2 class="text-3xl font-extrabold text-pinkDark mt-2">ᢉ𐭩 Start Journey ᢉ𐭩</h2>
+                <p class="text-gray-500 text-sm font-bold">I can't wait to meet you! ◝(ᵔᗜᵔ)◜</p>
             </div>
             
             <form id="signup-form" class="space-y-4" onsubmit="event.preventDefault(); handleSignup();">
@@ -222,6 +204,20 @@
 
                 <button type="submit" class="w-full bg-gradient-to-r from-sunYellow to-sunOrange text-white font-extrabold text-lg py-4 rounded-full mt-6 hover:scale-105 transition-all shadow-xl text-shadow-sm">Let's Go! 🚀</button>
             </form>
+
+            <!-- Divider -->
+            <div class="flex items-center my-5">
+                <hr class="flex-grow border-pinkPrimary/30 border-2 rounded-full">
+                <span class="mx-3 text-gray-400 text-xs font-bold">OR</span>
+                <hr class="flex-grow border-pinkPrimary/30 border-2 rounded-full">
+            </div>
+
+            <!-- Google Button -->
+            <button onclick="handleGoogleSignIn()" type="button" class="w-full bg-white text-gray-600 border-4 border-white font-extrabold text-md py-3 rounded-full hover:bg-gray-50 transition-all shadow-sm flex items-center justify-center gap-3">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google">
+                Sign in with Google
+            </button>
+
             <div class="text-center mt-6">
                 <button onclick="showPage('landing-page')" class="text-sm font-bold text-gray-400 hover:text-pinkDark bg-white/50 px-4 py-2 rounded-full transition-all"><i class="fas fa-arrow-left"></i> Take me back</button>
             </div>
@@ -231,8 +227,8 @@
         <div id="login-page" class="page-container glass-panel p-8 rounded-[50px]">
             <div class="text-center mb-8">
                 <span class="text-4xl">🍯</span>
-                <h2 class="text-3xl font-extrabold text-sunOrange mt-2">Welcome Back</h2>
-                <p class="text-gray-500 text-sm font-bold">Ready to open your box?</p>
+                <h2 class="text-3xl font-extrabold text-sunOrange mt-2">ᥫ᭡ Welcome Back ᥫ᭡</h2>
+                <p class="text-gray-500 text-sm font-bold">Ready to open your box? (˶ᵔ ᵕ ᵔ˶) ‹𝟹</p>
             </div>
             
             <form id="login-form" class="space-y-4" onsubmit="event.preventDefault(); handleLogin();">
@@ -245,8 +241,22 @@
                     <input type="password" id="li-pass" class="cute-input" placeholder="••••••••">
                 </div>
 
-                <button type="submit" class="w-full bg-aquaDark text-white font-extrabold text-lg py-4 rounded-full mt-8 hover:scale-105 transition-all shadow-xl">Open My Space 🐻</button>
+                <button type="submit" class="w-full bg-aquaDark text-white font-extrabold text-lg py-4 rounded-full mt-8 hover:scale-105 transition-all shadow-xl">Open My Space</button>
             </form>
+
+            <!-- Divider -->
+            <div class="flex items-center my-5">
+                <hr class="flex-grow border-pinkPrimary/30 border-2 rounded-full">
+                <span class="mx-3 text-gray-400 text-xs font-bold">OR</span>
+                <hr class="flex-grow border-pinkPrimary/30 border-2 rounded-full">
+            </div>
+
+            <!-- Google Button -->
+            <button onclick="handleGoogleSignIn()" type="button" class="w-full bg-white text-gray-600 border-4 border-white font-extrabold text-md py-3 rounded-full hover:bg-gray-50 transition-all shadow-sm flex items-center justify-center gap-3">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google">
+                Sign in with Google
+            </button>
+
             <div class="text-center mt-6">
                 <button onclick="showPage('landing-page')" class="text-sm font-bold text-gray-400 hover:text-pinkDark bg-white/50 px-4 py-2 rounded-full transition-all"><i class="fas fa-arrow-left"></i> Home</button>
             </div>
@@ -257,13 +267,13 @@
             <!-- Welcome Banner inside Dashboard -->
             <div class="bg-gradient-to-r from-pinkPrimary/20 to-sunYellow/20 border-4 border-white rounded-[30px] p-5 mb-6 text-center shadow-sm relative overflow-hidden">
                 <div class="absolute -right-4 -top-4 text-6xl opacity-20">☀️</div>
-                <h2 class="text-2xl font-extrabold text-pinkDark mb-1">Hi <span id="dash-name-display">Friend</span>! 👋</h2>
-                <p class="text-sm font-bold text-gray-500">I'm so glad you are here today.</p>
+                <h2 class="text-2xl font-extrabold text-pinkDark mb-1">Hi <span id="dash-name-display">Friend</span>! ͙͘͡★</h2>
+                <p class="text-sm font-bold text-gray-500">.𖥔 ݁ ˖ I'm so glad you are here today. ִֶָ🪽་༘</p>
             </div>
 
             <!-- The Box Area -->
             <div class="text-center bg-white/60 rounded-[40px] p-8 border-4 border-white shadow-md mb-6">
-                <p class="text-gray-500 text-sm font-extrabold mb-4 bg-white py-2 px-4 rounded-full inline-block shadow-sm">Click to express your feelings!</p>
+                <p class="text-gray-500 text-sm font-extrabold mb-4 bg-white py-2 px-4 rounded-full inline-block shadow-sm">Click to express your feelings <𝟑 .ᐟ</p>
                 
                 <div class="cute-box-wrapper" onclick="showPage('feelings-page')">
                     <div class="cute-box">
@@ -284,13 +294,15 @@
 
             <!-- Weekly Tracker -->
             <div class="bg-white/60 p-5 rounded-[30px] border-4 border-white shadow-sm">
-                <h3 class="text-sm font-extrabold text-pinkDark mb-3 text-center">Your Mood This Week 🌈</h3>
+                <h3 class="text-sm font-extrabold text-pinkDark mb-3 text-center">Your Mood This Week ٩(ˊᗜˋ*)و ♡</h3>
                 <div class="flex justify-between px-2">
-                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm"><span class="text-2xl mb-1">😊</span><span class="text-[10px] font-bold text-gray-400">MON</span></div>
-                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm"><span class="text-2xl mb-1">🥱</span><span class="text-[10px] font-bold text-gray-400">TUE</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">SUN</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">MON</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">TUE</span></div>
                     <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">WED</span></div>
                     <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">THU</span></div>
                     <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">FRI</span></div>
+                    <div class="flex flex-col items-center bg-white p-2 rounded-2xl shadow-sm opacity-40"><span class="text-2xl mb-1">🤍</span><span class="text-[10px] font-bold text-gray-400">SAT</span></div>
                 </div>
             </div>
         </div>
@@ -377,7 +389,34 @@
                 </label>
             </div>
 
-            <textarea rows="4" class="cute-input mb-4 text-sm" placeholder="Tell me more if you like... everything is safe here! 🧸"></textarea>
+            <!-- New Topics Section -->
+            <div class="mb-5 bg-white/40 p-4 rounded-[25px] border-2 border-white/60">
+                <p class="text-xs font-extrabold text-pinkPrimary mb-3 text-left pl-2">What's on your mind? 💭</p>
+                <div class="flex flex-wrap gap-2 justify-center">
+                    <label class="topic-label cursor-pointer">
+                        <input type="checkbox" class="hidden">
+                        <span class="bg-white/80 border-2 border-transparent px-4 py-2 rounded-full text-xs font-bold text-gray-500 shadow-sm transition-all hover:-translate-y-1 block">📚 Studies</span>
+                    </label>
+                    <label class="topic-label cursor-pointer">
+                        <input type="checkbox" class="hidden">
+                        <span class="bg-white/80 border-2 border-transparent px-4 py-2 rounded-full text-xs font-bold text-gray-500 shadow-sm transition-all hover:-translate-y-1 block">👯‍♀️ Friends</span>
+                    </label>
+                    <label class="topic-label cursor-pointer">
+                        <input type="checkbox" class="hidden">
+                        <span class="bg-white/80 border-2 border-transparent px-4 py-2 rounded-full text-xs font-bold text-gray-500 shadow-sm transition-all hover:-translate-y-1 block">🏡 Family</span>
+                    </label>
+                    <label class="topic-label cursor-pointer">
+                        <input type="checkbox" class="hidden">
+                        <span class="bg-white/80 border-2 border-transparent px-4 py-2 rounded-full text-xs font-bold text-gray-500 shadow-sm transition-all hover:-translate-y-1 block">🏃‍♀️ Health</span>
+                    </label>
+                    <label class="topic-label cursor-pointer">
+                        <input type="checkbox" class="hidden">
+                        <span class="bg-white/80 border-2 border-transparent px-4 py-2 rounded-full text-xs font-bold text-gray-500 shadow-sm transition-all hover:-translate-y-1 block">🎨 Hobbies</span>
+                    </label>
+                </div>
+            </div>
+
+            <textarea rows="4" class="cute-input mb-4 text-sm" placeholder="Tell me more if you like... everything is safe here! ♡⸝⸝"></textarea>
             
             <button onclick="submitFeelings()" class="w-full bg-gradient-to-r from-pinkPrimary to-pinkDark text-white font-extrabold text-lg py-4 rounded-full hover:scale-105 transition-all shadow-xl">Send to Universe ✨</button>
         </div>
@@ -392,9 +431,11 @@
             id: "6501234"
         };
 
+        // Track selected moods to show on the dashboard tracker
+        const dayMap = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
         // --- PAGE NAVIGATION ---
         function showPage(pageId) {
-            // Handle Top Navigation visibility
             const topNav = document.getElementById('top-nav');
             const mainContent = document.getElementById('main-content');
             
@@ -405,14 +446,12 @@
             } else {
                 topNav.classList.remove('hidden');
                 setTimeout(() => topNav.classList.remove('-translate-y-20', 'opacity-0'), 10);
-                mainContent.classList.add('pt-24'); // Add padding so nav doesn't cover content
+                mainContent.classList.add('pt-24');
             }
 
-            // Switch Pages
             document.querySelectorAll('.page-container').forEach(el => el.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
 
-            // Reset profile view state if opening profile
             if(pageId === 'profile-page') {
                 document.getElementById('profile-view').classList.remove('hidden');
                 document.getElementById('profile-edit').classList.add('hidden');
@@ -426,12 +465,18 @@
             showPage('landing-page');
         }
 
-        // --- CUSTOM ALERT ---
-        function showAlert(message) {
+        // --- DYNAMIC CUSTOM ALERT ---
+        function showAlert(message, emoji = "( •̯́ ₃ •̯̀)", title = "Oopsie!") {
             document.getElementById('alert-message').innerText = message;
-            const modal = document.getElementById('custom-alert');
-            const box = document.getElementById('alert-box');
             
+            const box = document.getElementById('alert-box');
+            const emojiEl = box.querySelector('div.text-6xl');
+            const titleEl = box.querySelector('h3');
+            
+            if (emojiEl) emojiEl.innerText = emoji;
+            if (titleEl) titleEl.innerText = title;
+
+            const modal = document.getElementById('custom-alert');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             
@@ -456,13 +501,10 @@
 
         // --- FORM HANDLING ---
         function updateUIWithUserData() {
-            // Update Dashboard
             document.getElementById('dash-name-display').innerText = userData.name;
-            // Update Profile View
             document.getElementById('display-name').innerText = userData.name;
             document.getElementById('display-grade').innerText = userData.grade;
             document.getElementById('display-id').innerText = userData.id;
-            // Update Profile Edit Inputs
             document.getElementById('edit-name').value = userData.name;
             document.getElementById('edit-grade').value = userData.grade;
             document.getElementById('edit-id').value = userData.id;
@@ -476,11 +518,10 @@
             const pass = document.getElementById('su-pass').value;
 
             if (!name || !grade || !id || !email || !pass) {
-                showAlert("Please fill in all your details so we can be friends! 🥺");
+                showAlert("Please fill in all your details so we can be friends! ( •̯́ ₃ •̯̀)");
                 return;
             }
             
-            // Save data
             userData = { name, grade, id };
             updateUIWithUserData();
             showPage('dashboard-page');
@@ -491,11 +532,21 @@
             const pass = document.getElementById('li-pass').value;
 
             if (!email || !pass) {
-                showAlert("Don't forget to enter both your email and password! 🥺");
+                showAlert("Don't forget to enter both your email and password! ( ˶°ㅁ°) !!");
                 return;
             }
             updateUIWithUserData();
             showPage('dashboard-page');
+        }
+
+        // Mock function for Google Sign-In interaction
+        function handleGoogleSignIn() {
+            // For now, this just logs them in automatically as a placeholder
+            updateUIWithUserData();
+            showPage('dashboard-page');
+            setTimeout(() => {
+                showAlert(`Welcome back via Google, ${userData.name}! (,; ⩌ ;,)`, "˚ʚ♡ɞ˚", "Signed In!");
+            }, 500);
         }
 
         // --- PROFILE EDITING ---
@@ -505,20 +556,17 @@
             const btn = document.getElementById('edit-btn-icon');
 
             if (edit.classList.contains('hidden')) {
-                // Switch to edit mode
                 view.classList.add('hidden');
                 edit.classList.remove('hidden');
                 btn.innerHTML = '<i class="fas fa-times text-xs"></i>';
                 btn.classList.remove('bg-aquaDark');
                 btn.classList.add('bg-pinkPrimary');
             } else {
-                // Cancel edit
                 view.classList.remove('hidden');
                 edit.classList.add('hidden');
                 btn.innerHTML = '<i class="fas fa-pencil-alt text-xs"></i>';
                 btn.classList.remove('bg-pinkPrimary');
                 btn.classList.add('bg-aquaDark');
-                // Reset inputs to current saved data
                 document.getElementById('edit-name').value = userData.name;
                 document.getElementById('edit-grade').value = userData.grade;
                 document.getElementById('edit-id').value = userData.id;
@@ -531,27 +579,59 @@
             const newId = document.getElementById('edit-id').value;
 
             if(!newName || !newGrade || !newId) {
-                showAlert("Profile fields cannot be empty! 🥺");
+                showAlert("Profile fields cannot be empty! ( ˶°ㅁ°) !!");
                 return;
             }
 
             userData = { name: newName, grade: newGrade, id: newId };
             updateUIWithUserData();
-            
-            // Switch back to view mode
             toggleEditMode();
             
-            // Little success feedback
             setTimeout(() => {
-                alert("Profile updated beautifully! ✨🎀");
+                showAlert("Profile updated beautifully! (๑ > ᴗ < ๑)", "✦", "Saved!");
             }, 100);
         }
 
+        // --- FEELINGS SUBMISSION & DYNAMIC TRACKING ---
         function submitFeelings() {
-            document.querySelectorAll('#feelings-page input, #feelings-page textarea').forEach(input => input.value = '');
-            document.querySelectorAll('#feelings-page input:checked').forEach(checkbox => checkbox.checked = false);
+            const checkedEmojis = [];
+            const labels = document.querySelectorAll('#feelings-page .feel-label');
+            
+            // Collect checked emojis
+            labels.forEach(label => {
+                const checkbox = label.querySelector('input[type="checkbox"]');
+                if (checkbox && checkbox.checked) {
+                    const emoji = label.querySelector('span').previousElementSibling.className; 
+                    if (emoji.includes('smile-beam')) checkedEmojis.push('😊');
+                    if (emoji.includes('flushed')) checkedEmojis.push('🥺');
+                    if (emoji.includes('cloud-rain')) checkedEmojis.push('🌧️');
+                    if (emoji.includes('tired')) checkedEmojis.push('🥱');
+                    if (emoji.includes('star')) checkedEmojis.push('⭐');
+                    if (emoji.includes('heart')) checkedEmojis.push('💖');
+                }
+            });
 
-            alert("Ah, and it's out! ✨ Your feelings have been received by the universe. I'm so proud of you! 🐻🎀");
+            // If they picked at least one feeling, update today's tracker card!
+            if (checkedEmojis.length > 0) {
+                const today = new Date();
+                const todayName = dayMap[today.getDay()]; 
+                
+                const trackerDays = document.querySelectorAll('#dashboard-page .flex.justify-between > div');
+                trackerDays.forEach(dayEl => {
+                    const labelSpan = dayEl.querySelector('span:last-child');
+                    if (labelSpan && labelSpan.innerText === todayName) {
+                        const emojiSpan = dayEl.querySelector('span:first-child');
+                        emojiSpan.innerText = checkedEmojis[0]; 
+                        dayEl.classList.remove('opacity-40'); 
+                    }
+                });
+            }
+
+            // Reset textareas and clear all checkboxes safely
+            document.querySelectorAll('#feelings-page textarea').forEach(txt => txt.value = '');
+            document.querySelectorAll('#feelings-page input[type="checkbox"]').forEach(chk => chk.checked = false);
+
+            showAlert("Your feelings have been received by the universe. I'm so proud of you! (๑ > ᴗ < ๑)", "✦", "Sent to Universe!");
             showPage('dashboard-page');
         }
 
